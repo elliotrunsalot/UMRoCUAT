@@ -87,16 +87,6 @@
                 </div>
             </div>
 
-            <div class="filter-row">
-                <span class="filter-label">Category:</span>
-                <button type="button" class="filter-btn active" data-category="all">All Media</button>
-                <button type="button" class="filter-btn" data-category="podcast">&#x1F399;&#xFE0F; Podcasts</button>
-                <button type="button" class="filter-btn" data-category="video">&#x1F3AC; Videos</button>
-                <button type="button" class="filter-btn" data-category="news">&#x1F4F0; News &amp; Features</button>
-                <button type="button" class="filter-btn" data-category="records">&#x23F1;&#xFE0F; Records &amp;
-                    FKTs</button>
-            </div>
-
             <div class="athlete-chips-wrapper">
                 <span class="filter-label">Athlete:</span>
                 <span class="athlete-chip active" data-athlete="all">All Athletes</span>
@@ -926,7 +916,6 @@
     <script>
         (function () {
             const searchInput = document.getElementById('mediaSearchInput');
-            const categoryBtns = document.querySelectorAll('.filter-btn');
             const athleteChips = document.querySelectorAll('.athlete-chip');
             const cards = document.querySelectorAll('.media-card');
             const noResults = document.getElementById('noResultsMsg');
@@ -938,7 +927,6 @@
             const navBackdrop = document.getElementById('board-nav-backdrop');
 
             const totalCount = cards.length;
-            let currentCategory = 'all';
             let currentAthlete = 'all';
 
             function filterCards() {
@@ -946,20 +934,18 @@
                 let visibleCount = 0;
 
                 cards.forEach((card) => {
-                    const cardCategory = card.getAttribute('data-category') || '';
                     const cardAthlete = (card.getAttribute('data-athlete') || '').toLowerCase();
                     const athleteTags = Array.from(card.querySelectorAll('.media-athlete-tag'))
                         .map((tag) => tag.textContent.toLowerCase().trim());
                     const cardSearch = (card.getAttribute('data-search') || '').toLowerCase();
                     const cardText = card.textContent.toLowerCase();
 
-                    const matchesCategory = (currentCategory === 'all') || (cardCategory === currentCategory);
                     const matchesAthlete = (currentAthlete === 'all') ||
                         cardAthlete.includes(currentAthlete) ||
                         athleteTags.some((tag) => tag.includes(currentAthlete) || currentAthlete.includes(tag));
                     const matchesSearch = !query || cardSearch.includes(query) || cardText.includes(query);
 
-                    if (matchesCategory && matchesAthlete && matchesSearch) {
+                    if (matchesAthlete && matchesSearch) {
                         card.style.display = 'flex';
                         visibleCount++;
                     } else {
@@ -976,20 +962,10 @@
                 }
 
                 if (resetBtn) {
-                    const isFiltered = currentCategory !== 'all' || currentAthlete !== 'all' || query.length > 0;
+                    const isFiltered = currentAthlete !== 'all' || query.length > 0;
                     resetBtn.hidden = !isFiltered;
                 }
             }
-
-            // Category filter click
-            categoryBtns.forEach((btn) => {
-                btn.addEventListener('click', function () {
-                    categoryBtns.forEach((b) => b.classList.remove('active'));
-                    this.classList.add('active');
-                    currentCategory = this.getAttribute('data-category');
-                    filterCards();
-                });
-            });
 
             // Athlete chip click
             athleteChips.forEach((chip) => {
@@ -1017,10 +993,8 @@
             // Reset all filters
             if (resetBtn) {
                 resetBtn.addEventListener('click', () => {
-                    currentCategory = 'all';
                     currentAthlete = 'all';
                     if (searchInput) searchInput.value = '';
-                    categoryBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-category') === 'all'));
                     athleteChips.forEach((c) => c.classList.toggle('active', c.getAttribute('data-athlete') === 'all'));
                     filterCards();
                 });
