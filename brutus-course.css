@@ -445,12 +445,13 @@ body::before {
     gap: 0.7rem;
   }
 
-  /* 1. Hamburger menu button top-right just under the ticker tape */
+  /* 1. Hamburger menu button locked to top-right corner on scroll */
   .brutus-burger {
     display: inline-flex;
-    position: absolute;
-    top: 0.75rem;
+    position: fixed;
+    top: 0.85rem;
     right: 1rem;
+    z-index: 260;
   }
 
   /* 2 & 3. Heading & subtitle left-justified at top, followed by 3D badge pill below */

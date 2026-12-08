@@ -135,6 +135,10 @@ body {
   will-change: transform;
 }
 
+.nav-label-short {
+  display: none;
+}
+
 @media (min-width: 861px) {
   .story-nav.is-pinned {
     position: fixed;
@@ -142,6 +146,8 @@ body {
     left: 50%;
     transform: translate3d(-50%, 0, 0);
     z-index: 250;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
     padding: 0.42rem 0.65rem;
     border-radius: 999px;
     background: rgba(7, 8, 13, 0.72);
@@ -153,6 +159,33 @@ body {
 
   .story-nav-list {
     flex-wrap: nowrap;
+  }
+
+  .story-nav.is-pinned .story-nav-link {
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1180px) {
+  .story-nav.is-pinned {
+    padding: 0.36rem 0.55rem;
+  }
+
+  .story-nav.is-pinned .story-nav-list {
+    gap: 0.45rem;
+  }
+
+  .story-nav.is-pinned .story-nav-link {
+    padding: 0.48rem 0.9rem;
+    font-size: 0.74rem;
+  }
+
+  .story-nav.is-pinned .nav-label-full {
+    display: none;
+  }
+
+  .story-nav.is-pinned .nav-label-short {
+    display: inline;
   }
 }
 
@@ -542,6 +575,32 @@ body {
 }
 
 /* --------------------------------------------------------------------------
+   CHAPTER 04B (BLUE RANGE HUT):
+   12-column CSS Grid — Blue Range Hut landscape photo on the left with
+   spiritual-home narrative draped cleanly on the right.
+   -------------------------------------------------------------------------- */
+.story-chapter--hut {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: center;
+}
+
+.story-chapter--hut .hut-media {
+  grid-column: 1 / 8;
+}
+
+.story-chapter--hut .hut-copy {
+  grid-column: 8 / 13;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--yellow);
+}
+
+/* --------------------------------------------------------------------------
    CHAPTER 05 (WE ARE UMROC):
    Editorial finale — two-column draped text header above the full-bleed
    club group portrait.
@@ -730,6 +789,7 @@ body {
   .story-chapter--ais,
   .story-chapter--cent,
   .story-chapter--brutus,
+  .story-chapter--hut,
   .story-chapter--who {
     grid-template-columns: 1fr;
     gap: 1.25rem;
@@ -743,6 +803,8 @@ body {
   .story-chapter--cent .cent-drape-row,
   .story-chapter--brutus .brutus-copy,
   .story-chapter--brutus .brutus-media,
+  .story-chapter--hut .hut-media,
+  .story-chapter--hut .hut-copy,
   .story-chapter--who .who-copy-left,
   .story-chapter--who .who-copy-right,
   .story-chapter--who .who-media {
